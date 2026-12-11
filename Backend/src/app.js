@@ -36,7 +36,7 @@ app.get("/api/health", (req, res) => {
 // Routes will be registered here later.
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
-app.use("/api", bookingRoutes);
+app.use("/api/bookings", bookingRoutes);
 // Error handling
 app.use(notFound);
 app.use(errorHandler);

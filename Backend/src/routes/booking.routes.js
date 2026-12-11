@@ -18,11 +18,11 @@ const router = express.Router();
 router.use(protect);
 
 // Bookings for events
-router.post("/events/:id/book", bookEvent);
-router.post("/events/:id/add-seats", adminOnly, addSeats);
+router.post("/:id/book", bookEvent);
+router.post("/:id/add-seats", adminOnly, addSeats);
 
 // User bookings
-router.get("/bookings/me", getMyBookings);
-router.post("/bookings/:id/cancel", cancelBooking);
+router.get("/me", getMyBookings);
+router.post("/:id/cancel", cancelBooking);
 
 export default router;
