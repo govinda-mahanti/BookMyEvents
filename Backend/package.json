@@ -9,18 +9,20 @@
   "scripts": {
     "dev": "nodemon index.js",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
-"test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watchAll",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watchAll",
     "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage --runInBand"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
