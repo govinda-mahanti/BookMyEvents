@@ -11,9 +11,7 @@ import generateToken from "../src/utils/generateToken.js";
 let mongoServer;
 let adminToken;
 let userToken;
-let adminUser;
 let eventId;
-let sampleEvent;
 
 const createUser = async (role = "user") => {
   const user = await User.create({
@@ -23,42 +21,28 @@ const createUser = async (role = "user") => {
     role,
   });
 
-  return {
-    user,
-    token: generateToken(user._id),
-  };
+  return generateToken(user._id);
+};
+
+const sampleEvent = {
+  name: "Tech Conference 2027",
+  description: "A conference about modern technology.",
+  venue: "Bengaluru",
+  category: "Technology",
+  date: "2027-06-15T10:00:00.000Z",
+  price: 499,
+  totalSeats: 100,
 };
 
 beforeAll(async () => {
   process.env.JWT_SECRET = "test_secret_key";
 
   mongoServer = await MongoMemoryServer.create();
+
   await mongoose.connect(mongoServer.getUri());
 
-  const admin = await createUser("admin");
-  const normalUser = await createUser("user");
-
-  adminUser = admin.user;
-  adminToken = admin.token;
-  userToken = normalUser.token;
-});
-
-beforeEach(async () => {
-  await Event.deleteMany({});
-
-  const sampleEvent = {
-  name: "Tech Conference",
-  description: "A technology conference",
-  category: "Technology",
-  venue: "Bangalore",
-  date: new Date("2027-05-20"),
-  price: 500,
-  totalSeats: 100,
-  createdBy: adminUser._id,
-};
-
-  const event = await Event.create(sampleEvent);
-  eventId = event._id.toString();
+  adminToken = await createUser("admin");
+  userToken = await createUser("user");
 });
 
 afterAll(async () => {
@@ -66,7 +50,22 @@ afterAll(async () => {
   await mongoServer.stop();
 });
 
+beforeEach(async () => {
+  await Event.deleteMany({});
+
+  const admin = await User.findOne({ email: "admin@test.com" });
+
+  const event = await Event.create({
+    ...sampleEvent,
+    createdBy: admin._id,
+  });
+
+  eventId = event._id.toString();
+});
+
 describe("Event API", () => {
+  // POST /api/events
+
   describe("POST /api/events", () => {
     test("Should create an event as admin", async () => {
       const res = await request(app)
@@ -111,6 +110,8 @@ describe("Event API", () => {
     });
   });
 
+  // GET /api/events
+
   describe("GET /api/events", () => {
     test("Should return all upcoming events", async () => {
       const res = await request(app)
@@ -124,24 +125,27 @@ describe("Event API", () => {
     });
 
     test("Should not return past events", async () => {
-      await Event.create({
-        ...sampleEvent,
-        name: "Past Event",
-        date: new Date("2020-01-01"),
-      });
+  const admin = await User.findOne({ email: "admin@test.com" });
 
-      const res = await request(app)
-        .get("/api/events")
-        .set("Authorization", `Bearer ${userToken}`);
+  await Event.create({
+    ...sampleEvent,
+    name: "Past Event",
+    date: "2020-01-01T10:00:00.000Z",
+    createdBy: admin._id,
+  });
 
-      expect(res.statusCode).toBe(200);
+  const res = await request(app)
+    .get("/api/events")
+    .set("Authorization", `Bearer ${userToken}`);
 
-      const pastEvent = res.body.events.find(
-        (event) => event.name === "Past Event"
-      );
+  expect(res.statusCode).toBe(200);
 
-      expect(pastEvent).toBeUndefined();
-    });
+  const pastEvent = res.body.events.find(
+    (event) => event.name === "Past Event"
+  );
+
+  expect(pastEvent).toBeUndefined();
+});
 
     test("Should reject requests without authentication", async () => {
       const res = await request(app).get("/api/events");
@@ -149,6 +153,8 @@ describe("Event API", () => {
       expect(res.statusCode).toBe(401);
     });
   });
+
+  // GET /api/events/search
 
   describe("GET /api/events/search", () => {
     test("Should search events by name", async () => {
@@ -162,7 +168,7 @@ describe("Event API", () => {
 
     test("Should search events by venue", async () => {
       const res = await request(app)
-        .get("/api/events/search?venue=Bangalore")
+        .get("/api/events/search?venue=Bengaluru")
         .set("Authorization", `Bearer ${userToken}`);
 
       expect(res.statusCode).toBe(200);
@@ -180,7 +186,9 @@ describe("Event API", () => {
 
     test("Should search events by date range", async () => {
       const res = await request(app)
-        .get("/api/events/search?startDate=2027-01-01&endDate=2027-12-31")
+        .get(
+          "/api/events/search?startDate=2027-01-01&endDate=2027-12-31"
+        )
         .set("Authorization", `Bearer ${userToken}`);
 
       expect(res.statusCode).toBe(200);
@@ -212,6 +220,8 @@ describe("Event API", () => {
       expect(res.statusCode).toBe(401);
     });
   });
+
+  // PUT /api/events/:id
 
   describe("PUT /api/events/:id", () => {
     test("Should update an event as admin", async () => {
@@ -264,6 +274,8 @@ describe("Event API", () => {
       expect(res.statusCode).toBe(400);
     });
   });
+
+  // DELETE /api/events/:id
 
   describe("DELETE /api/events/:id", () => {
     test("Should delete an event as admin", async () => {
