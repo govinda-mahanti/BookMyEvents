@@ -1,0 +1,237 @@
+PS D:\BookMyEvents\backend> npm run test:coverage
+
+> backend@1.0.0 test:coverage
+> cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage --runInBand
+
+(node:9668) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+POST /api/auth/register 201 100.997 ms - 336
+POST /api/auth/register 400 0.400 ms - 67
+POST /api/auth/register 409 3.325 ms - 54
+POST /api/auth/register 201 67.602 ms - 338
+POST /api/auth/register 201 66.189 ms - 336
+POST /api/auth/login 200 64.849 ms - 329
+POST /api/auth/login 401 62.852 ms - 55
+POST /api/auth/login 401 1.407 ms - 55
+POST /api/auth/login 401 0.305 ms - 61
+ PASS  tests/auth.test.js (6.218 s)
+ PASS  tests/booking.test.js
+GET /api/bookings/my 404 1.247 ms - 63
+ PASS  tests/event.test.js
+-------------------------|---------|----------|---------|---------|-------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------|---------|----------|---------|---------|-------------------
+All files                |   63.63 |    51.21 |      60 |   64.47 |                   
+ src                     |    90.9 |      100 |       0 |    90.9 |                   
+  app.js                 |    90.9 |      100 |       0 |    90.9 | 28                
+ src/controllers         |      80 |     82.6 |     100 |      80 |                   
+  auth.controller.js     |      80 |     82.6 |     100 |      80 | 20,30,86-93,140   
+  booking.controller.js  |       0 |        0 |       0 |       0 |                   
+  event.controller.js    |       0 |        0 |       0 |       0 |                   
+ src/middlewares         |   13.04 |        0 |      25 |   13.04 |                   
+  auth.middleware.js     |       0 |        0 |       0 |       0 | 5-48              
+  error.middleware.js    |      25 |        0 |       0 |      25 | 3-7               
+  notFound.middleware.js |     100 |      100 |     100 |     100 |                   
+ src/models              |    87.5 |       50 |     100 |     100 |                   
+  booking.model.js       |       0 |        0 |       0 |       0 |                   
+  event.model.js         |       0 |        0 |       0 |       0 |                   
+  user.model.js          |    87.5 |       50 |     100 |     100 | 40                
+ src/routes              |     100 |      100 |     100 |     100 |                   
+  auth.routes.js         |     100 |      100 |     100 |     100 |                   
+  booking.routes.js      |       0 |        0 |       0 |       0 |                   
+  event.routes.js        |       0 |        0 |       0 |       0 |                   
+ src/utils               |     100 |       50 |     100 |     100 |                   
+  generateToken.js       |     100 |       50 |     100 |     100 | 9                 
+-------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        7.719 s
+Ran all test suites.
+GET /api/events 404 1.189 ms - 58
+PS D:\BookMyEvents\backend> npm run test
+
+> backend@1.0.0 test
+> cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand
+
+(node:17712) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+POST /api/auth/register 201 92.918 ms - 336
+POST /api/auth/register 400 0.397 ms - 67
+POST /api/auth/register 409 3.375 ms - 54
+POST /api/auth/register 201 66.789 ms - 338
+POST /api/auth/register 201 65.631 ms - 336
+POST /api/auth/login 200 64.439 ms - 329
+POST /api/auth/login 401 62.646 ms - 55
+POST /api/auth/login 401 1.202 ms - 55
+POST /api/auth/login 401 0.273 ms - 61
+ PASS  tests/auth.test.js
+ PASS  tests/booking.test.js
+GET /api/bookings/my 404 1.139 ms - 63
+ PASS  tests/event.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.893 s, estimated 8 s
+Ran all test suites.
+GET /api/events 404 1.146 ms - 58
+PS D:\BookMyEvents\backend> npm run test:watch
+
+> backend@1.0.0 test:watch
+> cross-env NODE_OPTIONS=--experimental-vm-modules jest --watchAll
+(node:18332) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17476) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ PASS  tests/booking.test.js
+GET /api/events 404 2.365 ms - 58
+GET /api/bookings/my 404 2.320 ms - 63
+ PASS  tests/event.test.js
+(node:17756) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+POST /api/auth/register 201 95.656 ms - 336
+POST /api/auth/register 400 0.427 ms - 67
+POST /api/auth/register 409 3.297 ms - 54
+POST /api/auth/register 201 72.427 ms - 338
+POST /api/auth/register 201 72.625 ms - 336
+POST /api/auth/login 200 62.800 ms - 329
+POST /api/auth/login 401 62.610 ms - 55
+POST /api/auth/login 401 1.403 ms - 55
+ PASS  tests/auth.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.449 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+POST /api/auth/login 401 0.299 ms - 61
+No failed test found.
+Run Jest without `--onlyFailures` or with `--all` to run all tests.
+
+Watch Usage
+ › Press f to quit "only failed tests" mode.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+(node:8692) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15488) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ PASS  tests/event.test.js
+GET /api/bookings/my 404 1.927 ms - 63
+GET /api/events 404 1.737 ms - 58
+ PASS  tests/booking.test.js
+(node:16976) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+POST /api/auth/register 201 93.935 ms - 336
+POST /api/auth/register 400 0.404 ms - 67
+POST /api/auth/register 409 3.646 ms - 54
+POST /api/auth/register 201 66.290 ms - 338
+POST /api/auth/register 201 65.242 ms - 336
+POST /api/auth/login 200 64.028 ms - 329
+POST /api/auth/login 401 62.578 ms - 55
+POST /api/auth/login 401 1.299 ms - 55
+ PASS  tests/auth.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.242 s, estimated 3 s
+Ran all test suites.
+
+Watch Usage: Press w to show more.POST /api/auth/login 401 0.372 ms - 61
+(node:2532) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5428) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ PASS  tests/event.test.js
+GET /api/events 404 1.630 ms - 58
+GET /api/bookings/my 404 1.605 ms - 63
+ PASS  tests/booking.test.js
+(node:12760) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+POST /api/auth/register 201 95.600 ms - 336
+POST /api/auth/register 400 0.411 ms - 67
+POST /api/auth/register 409 3.325 ms - 54
+POST /api/auth/register 201 79.771 ms - 338
+POST /api/auth/register 201 69.045 ms - 336
+POST /api/auth/login 200 63.152 ms - 329
+POST /api/auth/login 401 61.957 ms - 55
+POST /api/auth/login 401 1.258 ms - 55
+ PASS  tests/auth.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.247 s, estimated 3 s
+Ran all test suites related to changed files.
+
+Watch Usage: Press w to show more.POST /api/auth/login 401 0.296 ms - 61
+
+Pattern Mode Usage
+ › Press Esc to exit pattern mode.
+ › Press Enter to filter by a filenames regex pattern.
+
+ pattern › p
+No tests found, exiting with code 0
+
+Watch Usage: Press w to show more.
+No tests found, exiting with code 0
+
+Active Filters: filename p
+ › Press c to clear filters.
+
+Watch Usage
+ › Press a to run all tests.
+ › Press f to run only failed tests.
+ › Press o to only run tests related to changed files.
+ › Press p to filter by a filename regex pattern.
+ › Press t to filter by a test name regex pattern.
+ › Press q to quit watch mode.
+ › Press Enter to trigger a test run.
+
+Active Filters: filename p
+
+Pattern Mode Usage
+ › Press Esc to exit pattern mode.
+ › Press Enter to filter by a filenames regex pattern.
+
+ pattern › p
+No tests found, exiting with code 0
+
+Watch Usage: Press w to show more.
+No tests found, exiting with code 0
+
+Watch Usage: Press w to show more.
+
+Active Filters: filename p
+
+Pattern Mode Usage
+ › Press Esc to exit pattern mode.
+ › Press Enter to filter by a tests regex pattern.
+
+ pattern › t
+No tests found, exiting with code 0
+
+Watch Usage: Press w to show more.
+
+PS D:\BookMyEvents\backend> 
+
+
+
+
+
+
+can u make test report

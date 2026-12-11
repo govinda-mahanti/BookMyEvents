@@ -1,0 +1,485 @@
+PS D:\BookMyEvents\backend> npm test -- tests/auth.test.js
+
+> backend@1.0.0 test
+> cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand tests/auth.test.js
+
+(node:11732) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.error
+    ReferenceError: userRole is not defined
+        at register (D:\BookMyEvents\Backend\src\controllers\auth.controller.js:37:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at next (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:163:13)
+        at Route.dispatch (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:123:3)
+        at handle (D:\BookMyEvents\Backend\node_modules\router\index.js:449:11)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:309:15
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at Function.handle (D:\BookMyEvents\Backend\node_modules\router\index.js:187:3)
+        at router (D:\BookMyEvents\Backend\node_modules\router\index.js:61:12)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at logger (D:\BookMyEvents\Backend\node_modules\morgan\index.js:177:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at read (D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:48:5)
+        at urlencodedParser (D:\BookMyEvents\Backend\node_modules\body-parser\lib\types\urlencoded.js:51:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:203:5
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at invokeCallback (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:238:16)
+        at done (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:227:7)
+        at IncomingMessage.onEnd (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:287:7)
+        at IncomingMessage.emit (node:events:518:28)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+      1 |
+      2 | const errorHandler = (err, req, res, next) => {
+    > 3 |   console.error(err.stack);
+        |           ^
+      4 |
+      5 |   const statusCode = err.statusCode || 500;
+      6 |
+
+      at errorHandler (src/middlewares/error.middleware.js:3:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Layer.handleError (node_modules/router/lib/layer.js:112:12)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/router/index.js:724:15
+      at next (node_modules/router/index.js:290:14)
+      at next (node_modules/router/lib/route.js:138:14)
+      at register (src/controllers/auth.controller.js:93:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at next (node_modules/router/lib/route.js:163:13)
+      at Route.dispatch (node_modules/router/lib/route.js:123:3)
+      at handle (node_modules/router/index.js:449:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at node_modules/router/index.js:309:15
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Function.handle (node_modules/router/index.js:187:3)
+      at router (node_modules/router/index.js:61:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at logger (node_modules/morgan/index.js:177:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at read (node_modules/body-parser/lib/read.js:48:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:51:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/body-parser/lib/read.js:203:5
+      at invokeCallback (node_modules/raw-body/index.js:238:16)
+      at done (node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (node_modules/raw-body/index.js:287:7)
+
+POST /api/auth/register 500 25.986 ms - 53
+POST /api/auth/register 400 0.524 ms - 67
+  console.error
+    ReferenceError: userRole is not defined
+        at register (D:\BookMyEvents\Backend\src\controllers\auth.controller.js:37:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at next (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:163:13)
+        at Route.dispatch (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:123:3)
+        at handle (D:\BookMyEvents\Backend\node_modules\router\index.js:449:11)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:309:15
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at Function.handle (D:\BookMyEvents\Backend\node_modules\router\index.js:187:3)
+        at router (D:\BookMyEvents\Backend\node_modules\router\index.js:61:12)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at logger (D:\BookMyEvents\Backend\node_modules\morgan\index.js:177:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at read (D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:48:5)
+        at urlencodedParser (D:\BookMyEvents\Backend\node_modules\body-parser\lib\types\urlencoded.js:51:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:203:5
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at invokeCallback (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:238:16)
+        at done (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:227:7)
+        at IncomingMessage.onEnd (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:287:7)
+        at IncomingMessage.emit (node:events:518:28)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+      1 |
+      2 | const errorHandler = (err, req, res, next) => {
+    > 3 |   console.error(err.stack);
+        |           ^
+      4 |
+      5 |   const statusCode = err.statusCode || 500;
+      6 |
+
+      at errorHandler (src/middlewares/error.middleware.js:3:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Layer.handleError (node_modules/router/lib/layer.js:112:12)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/router/index.js:724:15
+      at next (node_modules/router/index.js:290:14)
+      at next (node_modules/router/lib/route.js:138:14)
+      at register (src/controllers/auth.controller.js:93:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at next (node_modules/router/lib/route.js:163:13)
+      at Route.dispatch (node_modules/router/lib/route.js:123:3)
+      at handle (node_modules/router/index.js:449:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at node_modules/router/index.js:309:15
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Function.handle (node_modules/router/index.js:187:3)
+      at router (node_modules/router/index.js:61:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at logger (node_modules/morgan/index.js:177:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at read (node_modules/body-parser/lib/read.js:48:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:51:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/body-parser/lib/read.js:203:5
+      at invokeCallback (node_modules/raw-body/index.js:238:16)
+      at done (node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (node_modules/raw-body/index.js:287:7)
+
+POST /api/auth/register 500 5.653 ms - 53
+  console.error
+    ReferenceError: userRole is not defined
+        at register (D:\BookMyEvents\Backend\src\controllers\auth.controller.js:37:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at next (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:163:13)
+        at Route.dispatch (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:123:3)
+        at handle (D:\BookMyEvents\Backend\node_modules\router\index.js:449:11)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:309:15
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at Function.handle (D:\BookMyEvents\Backend\node_modules\router\index.js:187:3)
+        at router (D:\BookMyEvents\Backend\node_modules\router\index.js:61:12)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at logger (D:\BookMyEvents\Backend\node_modules\morgan\index.js:177:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at read (D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:48:5)
+        at urlencodedParser (D:\BookMyEvents\Backend\node_modules\body-parser\lib\types\urlencoded.js:51:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:203:5
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at invokeCallback (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:238:16)
+        at done (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:227:7)
+        at IncomingMessage.onEnd (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:287:7)
+        at IncomingMessage.emit (node:events:518:28)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+      1 |
+      2 | const errorHandler = (err, req, res, next) => {
+    > 3 |   console.error(err.stack);
+        |           ^
+      4 |
+      5 |   const statusCode = err.statusCode || 500;
+      6 |
+
+      at errorHandler (src/middlewares/error.middleware.js:3:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Layer.handleError (node_modules/router/lib/layer.js:112:12)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/router/index.js:724:15
+      at next (node_modules/router/index.js:290:14)
+      at next (node_modules/router/lib/route.js:138:14)
+      at register (src/controllers/auth.controller.js:93:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at next (node_modules/router/lib/route.js:163:13)
+      at Route.dispatch (node_modules/router/lib/route.js:123:3)
+      at handle (node_modules/router/index.js:449:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at node_modules/router/index.js:309:15
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Function.handle (node_modules/router/index.js:187:3)
+      at router (node_modules/router/index.js:61:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at logger (node_modules/morgan/index.js:177:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at read (node_modules/body-parser/lib/read.js:48:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:51:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/body-parser/lib/read.js:203:5
+      at invokeCallback (node_modules/raw-body/index.js:238:16)
+      at done (node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (node_modules/raw-body/index.js:287:7)
+
+POST /api/auth/register 500 6.497 ms - 53
+  console.error
+    ReferenceError: userRole is not defined
+        at register (D:\BookMyEvents\Backend\src\controllers\auth.controller.js:37:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at next (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:163:13)
+        at Route.dispatch (D:\BookMyEvents\Backend\node_modules\router\lib\route.js:123:3)
+        at handle (D:\BookMyEvents\Backend\node_modules\router\index.js:449:11)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:309:15
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at Function.handle (D:\BookMyEvents\Backend\node_modules\router\index.js:187:3)
+        at router (D:\BookMyEvents\Backend\node_modules\router\index.js:61:12)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at logger (D:\BookMyEvents\Backend\node_modules\morgan\index.js:177:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at read (D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:48:5)
+        at urlencodedParser (D:\BookMyEvents\Backend\node_modules\body-parser\lib\types\urlencoded.js:51:5)
+        at Layer.handleRequest (D:\BookMyEvents\Backend\node_modules\router\lib\layer.js:169:33)
+        at trimPrefix (D:\BookMyEvents\Backend\node_modules\router\index.js:356:13)
+        at D:\BookMyEvents\Backend\node_modules\router\index.js:311:9
+        at processParams (D:\BookMyEvents\Backend\node_modules\router\index.js:619:12)
+        at next (D:\BookMyEvents\Backend\node_modules\router\index.js:305:5)
+        at D:\BookMyEvents\Backend\node_modules\body-parser\lib\read.js:203:5
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at invokeCallback (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:238:16)
+        at done (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:227:7)
+        at IncomingMessage.onEnd (D:\BookMyEvents\Backend\node_modules\raw-body\index.js:287:7)
+        at IncomingMessage.emit (node:events:518:28)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+      1 |
+      2 | const errorHandler = (err, req, res, next) => {
+    > 3 |   console.error(err.stack);
+        |           ^
+      4 |
+      5 |   const statusCode = err.statusCode || 500;
+      6 |
+
+      at errorHandler (src/middlewares/error.middleware.js:3:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Layer.handleError (node_modules/router/lib/layer.js:112:12)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/router/index.js:724:15
+      at next (node_modules/router/index.js:290:14)
+      at next (node_modules/router/lib/route.js:138:14)
+      at register (src/controllers/auth.controller.js:93:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at next (node_modules/router/lib/route.js:163:13)
+      at Route.dispatch (node_modules/router/lib/route.js:123:3)
+      at handle (node_modules/router/index.js:449:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at node_modules/router/index.js:309:15
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at Function.handle (node_modules/router/index.js:187:3)
+      at router (node_modules/router/index.js:61:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at logger (node_modules/morgan/index.js:177:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at read (node_modules/body-parser/lib/read.js:48:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:51:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:169:33)
+      at trimPrefix (node_modules/router/index.js:356:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at next (node_modules/router/index.js:305:5)
+      at node_modules/body-parser/lib/read.js:203:5
+      at invokeCallback (node_modules/raw-body/index.js:238:16)
+      at done (node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (node_modules/raw-body/index.js:287:7)
+
+POST /api/auth/register 500 5.525 ms - 53
+POST /api/auth/login 200 67.898 ms - 329
+POST /api/auth/login 401 62.620 ms - 55
+POST /api/auth/login 401 1.268 ms - 55
+POST /api/auth/login 401 0.308 ms - 61
+ FAIL  tests/auth.test.js
+  Authentication API
+    POST /api/auth/register
+      × Should register a new user successfully (88 ms)
+      √ Should return 400 if required fields are missing (9 ms)
+      × Should return 409 if email already exists (97 ms)
+      × Should not allow public registration as admin (23 ms)
+      × Should store hashed password instead of plain password (24 ms)
+    POST /api/auth/login
+      √ Should login successfully with correct credentials (153 ms)
+      √ Should reject incorrect password (132 ms)
+      √ Should reject unregistered email (76 ms)
+      √ Should return 401 if email or password is missing (70 ms)
+
+  ● Authentication API › POST /api/auth/register › Should register a new user successfully
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 500
+
+      41 |         });
+      42 |
+    > 43 |       expect(response.statusCode).toBe(201);
+         |                                   ^
+      44 |       expect(response.body.success).toBe(true);
+      45 |       expect(response.body.message).toBe("Registration successful");
+      46 |       expect(response.body.token).toBeDefined();
+
+      at Object.<anonymous> (tests/auth.test.js:43:35)
+
+  ● Authentication API › POST /api/auth/register › Should return 409 if email already exists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 500
+
+      79 |         });
+      80 |
+    > 81 |       expect(response.statusCode).toBe(409);
+         |                                   ^
+      82 |       expect(response.body.success).toBe(false);
+      83 |       expect(response.body.message).toBe("Email already registered");
+      84 |     });
+
+      at Object.<anonymous> (tests/auth.test.js:81:35)
+
+  ● Authentication API › POST /api/auth/register › Should not allow public registration as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 500
+
+      94 |         });
+      95 |
+    > 96 |       expect(response.statusCode).toBe(201);
+         |                                   ^
+      97 |       expect(response.body.user.role).toBe("user");
+      98 |     });
+      99 |
+
+      at Object.<anonymous> (tests/auth.test.js:96:35)
+
+  ● Authentication API › POST /api/auth/register › Should store hashed password instead of plain password
+
+    TypeError: Cannot read properties of null (reading 'password')
+
+      111 |       }).select("+password");
+      112 |
+    > 113 |       expect(user.password).not.toBe("password123");
+          |                   ^
+      114 |     });
+      115 |
+      116 |   });
+
+      at Object.<anonymous> (tests/auth.test.js:113:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 5 passed, 9 total
+Snapshots:   0 total
+Time:        2.193 s
+Ran all test suites matching tests/auth.test.js.
+PS D:\BookMyEvents\backend> npm test -- tests/auth.test.js
