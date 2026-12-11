@@ -7,6 +7,7 @@ import errorHandler from "./middlewares/error.middleware.js";
 import notFound from "./middlewares/notFound.middleware.js";
 import authRoutes from "./routes/auth.routes.js";
 import eventRoutes from "./routes/event.routes.js";
+import bookingRoutes from "./routes/booking.routes.js";
 
 
 const app = express();
@@ -35,7 +36,7 @@ app.get("/api/health", (req, res) => {
 // Routes will be registered here later.
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
-
+app.use("/api", bookingRoutes);
 // Error handling
 app.use(notFound);
 app.use(errorHandler);
