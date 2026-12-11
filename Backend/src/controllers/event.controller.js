@@ -1,9 +1,12 @@
 
 import mongoose from "mongoose";
 import Event from "../models/event.model.js";
+import cloudinary from "../config/cloudinary.js";
+import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
 // POST /api/events
 // Admin only
+
 export const createEvent = async (req, res, next) => {
   try {
     const {
@@ -41,6 +44,16 @@ export const createEvent = async (req, res, next) => {
       });
     }
 
+    // Optional image upload
+    let image = {
+      url: null,
+      public_id: null,
+    };
+
+    if (req.file) {
+      image = await uploadToCloudinary(req.file.buffer);
+    }
+
     const event = await Event.create({
       name,
       description,
@@ -49,6 +62,7 @@ export const createEvent = async (req, res, next) => {
       date: eventDate,
       price,
       totalSeats,
+      image,
       createdBy: req.user._id,
     });
 
@@ -58,7 +72,10 @@ export const createEvent = async (req, res, next) => {
       event,
     });
   } catch (error) {
-    if (error.name === "ValidationError" || error.name === "CastError") {
+    if (
+      error.name === "ValidationError" ||
+      error.name === "CastError"
+    ) {
       return res.status(400).json({
         success: false,
         message: error.message,
@@ -188,6 +205,7 @@ export const searchEvents = async (req, res, next) => {
 
 // PUT /api/events/:id
 // Admin only
+
 export const updateEvent = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -217,13 +235,6 @@ export const updateEvent = async (req, res, next) => {
       }
     });
 
-    if (Object.keys(updates).length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: "No valid fields provided for update",
-      });
-    }
-
     if (updates.date !== undefined) {
       const eventDate = new Date(updates.date);
 
@@ -237,10 +248,14 @@ export const updateEvent = async (req, res, next) => {
       updates.date = eventDate;
     }
 
-    const event = await Event.findByIdAndUpdate(id, updates, {
-      new: true,
-      runValidators: true,
-    });
+    if (Object.keys(updates).length === 0 && !req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update",
+      });
+    }
+
+    const event = await Event.findById(id);
 
     if (!event) {
       return res.status(404).json({
@@ -249,13 +264,33 @@ export const updateEvent = async (req, res, next) => {
       });
     }
 
+    // Update normal event fields
+    Object.assign(event, updates);
+
+    // Upload new image if provided
+    if (req.file) {
+      const newImage = await uploadToCloudinary(req.file.buffer);
+
+      // Delete previous image from Cloudinary
+      if (event.image?.public_id) {
+        await cloudinary.uploader.destroy(event.image.public_id);
+      }
+
+      event.image = newImage;
+    }
+
+    await event.save();
+
     return res.status(200).json({
       success: true,
       message: "Event updated successfully",
       event,
     });
   } catch (error) {
-    if (error.name === "ValidationError" || error.name === "CastError") {
+    if (
+      error.name === "ValidationError" ||
+      error.name === "CastError"
+    ) {
       return res.status(400).json({
         success: false,
         message: error.message,

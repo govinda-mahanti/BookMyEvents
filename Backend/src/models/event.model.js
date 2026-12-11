@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const eventSchema = new mongoose.Schema(
@@ -54,10 +53,21 @@ const eventSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+
+    image: {
+      url: {
+        type: String,
+        default: null,
+      },
+      public_id: {
+        type: String,
+        default: null,
+      },
+    },
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 // Initialize available seats when creating an event.

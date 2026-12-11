@@ -1,5 +1,6 @@
 
 import express from "express";
+import upload from "../middlewares/upload.middleware.js";
 
 import {
   createEvent,
@@ -20,8 +21,8 @@ const router = express.Router();
 router.use(protect);
 
 // Admin routes
-router.post("/", adminOnly, createEvent);
-router.put("/:id", adminOnly, updateEvent);
+router.post("/", protect, adminOnly, upload.single("image"), createEvent);
+router.put("/:id", protect, adminOnly, upload.single("image"), updateEvent);
 router.delete("/:id", adminOnly, deleteEvent);
 
 // User routes
