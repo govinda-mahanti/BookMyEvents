@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
+import AdminEvents from "./admin/AdminEvents";
 
 
 // Admin Protected Route
@@ -38,6 +39,7 @@ function App() {
       {/* <Route element={<AdminRoute />}> */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="events" element={<AdminEvents />} />
         </Route>
       {/* </Route> */}
     </Routes>
