@@ -9,7 +9,7 @@ const AdminLayout = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex h-screen bg-[#FBF7EE]">
       <AdminSidebar
         isOpen={isOpen}
         setIsOpen={setIsOpen}
