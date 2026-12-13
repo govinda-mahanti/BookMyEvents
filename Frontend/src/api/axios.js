@@ -34,7 +34,7 @@ export const authAPI = {
 
 export const eventAPI = {
   // Get all upcoming events
-  getAll: () => api.get("/events"),
+  getUpcoming: () => api.get("/events"),
 
   // Search events using query parameters
   search: (params) => api.get("/events/search", { params }),
