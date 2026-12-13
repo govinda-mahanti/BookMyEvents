@@ -37,7 +37,7 @@ export const eventAPI = {
   getUpcoming: () => api.get("/events"),
 
   // Search events using query parameters
-  search: (params) => api.get("/events/search", { params }),
+  searchEvents: (params) => api.get("/events/search", { params }),
 
   // Create event (Admin)
   create: (data) =>
@@ -70,7 +70,7 @@ export const bookingAPI = {
   getMyBookings: () => api.get("/bookings/me"),
 
   // Cancel booking
-  cancel: (bookingId) =>
+  cancelBooking: (bookingId) =>
     api.post(`/bookings/${bookingId}/cancel`),
 };
 

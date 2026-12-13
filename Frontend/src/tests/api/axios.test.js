@@ -192,7 +192,7 @@ describe("Axios API Tests", () => {
         category: "Concert",
       };
 
-      eventAPI.search(params);
+      eventAPI.searchEvents(params);
 
       expect(mockApi.get).toHaveBeenCalledWith(
         "/events/search",
@@ -272,7 +272,7 @@ describe("Axios API Tests", () => {
     });
 
     it("should cancel booking", () => {
-      bookingAPI.cancel("booking123");
+      bookingAPI.cancelBooking("booking123");
 
       expect(mockApi.post).toHaveBeenCalledWith(
         "/bookings/booking123/cancel"
