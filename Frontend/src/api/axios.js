@@ -3,7 +3,7 @@ import axios from "axios";
 
 // Axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://book-my-events-1w8z.vercel.app/api",
   headers: {
     "Content-Type": "application/json",
   },
