@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { logout } from "../Redux/authSlice";
+import { logout } from "../redux/authSlice";
 
 const menuItems = [
   {
