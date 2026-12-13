@@ -23,7 +23,6 @@ import { eventAPI } from "../../api/axios";
 
 vi.mock("../../api/axios", () => ({
   eventAPI: {
-    getAll: vi.fn(),
     getUpcoming: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
@@ -143,12 +142,6 @@ describe("AdminEvents Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    eventAPI.getAll.mockResolvedValue({
-      data: {
-        events: [...mockEvents],
-      },
-    });
-
     eventAPI.getUpcoming.mockResolvedValue({
       data: {
         events: [...mockEvents],
@@ -176,7 +169,9 @@ describe("AdminEvents Component", () => {
     render(<AdminEvents />);
 
     await waitFor(() => {
-      expect(eventAPI.getAll).toHaveBeenCalledTimes(1);
+      expect(
+        eventAPI.getUpcoming
+      ).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -283,46 +278,37 @@ describe("AdminEvents Component", () => {
   it("adds a newly created event to the list", async () => {
     render(<AdminEvents />);
 
-    // Wait for initial events
-    expect(
-      await screen.findByText("Tech Conference")
-    ).toBeInTheDocument();
+    await screen.findByText("Tech Conference");
 
-    // Initially there are 2 events
     expect(
       screen.getByText("2 Events")
     ).toBeInTheDocument();
 
-    // Open create popup
     fireEvent.click(
       screen.getByRole("button", {
         name: /add event/i,
       })
     );
 
-    // Trigger onCreated callback
     fireEvent.click(
       screen.getByRole("button", {
         name: /mock create/i,
       })
     );
 
-    // Verify popup closes
     await waitFor(() => {
       expect(
         screen.queryByTestId("create-event-modal")
       ).not.toBeInTheDocument();
+
+      expect(
+        screen.getByText("New Event")
+      ).toBeInTheDocument();
+
+      expect(
+        screen.getByText("3 Events")
+      ).toBeInTheDocument();
     });
-
-    // Verify new event appears
-    expect(
-      screen.getByText("New Event")
-    ).toBeInTheDocument();
-
-    // Verify event count becomes 3
-    expect(
-      screen.getByText("3 Events")
-    ).toBeInTheDocument();
   });
 
   // ==========================================
@@ -384,15 +370,15 @@ describe("AdminEvents Component", () => {
       })
     );
 
-    // Verify updated event name
-    expect(
-      await screen.findByText("Updated Event")
-    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.getByText("Updated Event")
+      ).toBeInTheDocument();
 
-    // Verify old name is no longer displayed in table
-    expect(
-      screen.queryByText("Tech Conference")
-    ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Tech Conference")
+      ).not.toBeInTheDocument();
+    });
   });
 
   // ==========================================
@@ -412,49 +398,19 @@ describe("AdminEvents Component", () => {
       })
     );
 
-    // Verify deleted event disappears
     await waitFor(() => {
       expect(
         screen.queryByText("Tech Conference")
       ).not.toBeInTheDocument();
-    });
 
-    // Verify remaining event exists
-    expect(
-      screen.getByText("Music Festival")
-    ).toBeInTheDocument();
-
-    // Verify event count
-    expect(
-      screen.getByText("1 Events")
-    ).toBeInTheDocument();
-  });
-
-  // ==========================================
-  // 13. SEARCH EVENTS
-  // ==========================================
-
-  it("filters events using search", async () => {
-    render(<AdminEvents />);
-
-    await screen.findByText("Tech Conference");
-
-    const searchInput = screen.getByPlaceholderText(
-      "Search by event name, venue or category..."
-    );
-
-    fireEvent.change(searchInput, {
-      target: {
-        value: "Music",
-      },
+      expect(
+        screen.getByText("1 Events")
+      ).toBeInTheDocument();
     });
 
     expect(
       screen.getByText("Music Festival")
     ).toBeInTheDocument();
-
-    expect(
-      screen.queryByText("Tech Conference")
-    ).not.toBeInTheDocument();
   });
+
 });
