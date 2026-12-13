@@ -264,6 +264,21 @@ export const updateEvent = async (req, res, next) => {
       });
     }
 
+    // Update total seats and maintain booked seats
+if (updates.totalSeats !== undefined) {
+  const bookedSeats = event.totalSeats - event.availableSeats;
+
+  if (updates.totalSeats < bookedSeats) {
+    return res.status(400).json({
+      success: false,
+      message: `Total seats cannot be less than already booked seats (${bookedSeats})`,
+    });
+  }
+
+  event.availableSeats = updates.totalSeats - bookedSeats;
+}
+
+
     // Update normal event fields
     Object.assign(event, updates);
 
