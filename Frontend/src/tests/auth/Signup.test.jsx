@@ -25,6 +25,24 @@ const renderSignup = () => {
   );
 };
 
+const fillSignupForm = () => {
+  fireEvent.change(screen.getByLabelText(/full name/i), {
+    target: { value: "Test User" },
+  });
+
+  fireEvent.change(screen.getByLabelText(/email address/i), {
+    target: { value: "test@example.com" },
+  });
+
+  fireEvent.change(screen.getByLabelText(/^password$/i), {
+    target: { value: "password123" },
+  });
+
+  fireEvent.change(screen.getByLabelText(/confirm password/i), {
+    target: { value: "password123" },
+  });
+};
+
 describe("Signup Page Tests", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -34,118 +52,67 @@ describe("Signup Page Tests", () => {
     renderSignup();
 
     expect(
-      screen.getByRole("button", { name: /sign up|register/i })
+      screen.getByRole("button", { name: /sign up/i })
     ).toBeInTheDocument();
   });
 
   it("should display name, email and password fields", () => {
     renderSignup();
 
-    expect(screen.getByLabelText(/name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
-  });
-
-  it("should display role selection", () => {
-    renderSignup();
-
-    expect(screen.getByLabelText(/role/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(/confirm password/i)
+    ).toBeInTheDocument();
   });
 
   it("should allow entering signup details", () => {
     renderSignup();
 
-    fireEvent.change(screen.getByLabelText(/name/i), {
-      target: { value: "Test User" },
-    });
+    fillSignupForm();
 
-    fireEvent.change(screen.getByLabelText(/email/i), {
-      target: { value: "test@example.com" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "password123" },
-    });
-
-    expect(screen.getByLabelText(/name/i).value).toBe("Test User");
-    expect(screen.getByLabelText(/email/i).value).toBe(
+    expect(screen.getByLabelText(/full name/i).value).toBe("Test User");
+    expect(screen.getByLabelText(/email address/i).value).toBe(
       "test@example.com"
     );
-    expect(screen.getByLabelText(/password/i).value).toBe(
+    expect(screen.getByLabelText(/^password$/i).value).toBe(
+      "password123"
+    );
+    expect(screen.getByLabelText(/confirm password/i).value).toBe(
       "password123"
     );
   });
 
-  it("should allow selecting admin role", () => {
-    renderSignup();
-
-    fireEvent.change(screen.getByLabelText(/role/i), {
-      target: { value: "admin" },
-    });
-
-    expect(screen.getByLabelText(/role/i).value).toBe("admin");
-  });
-
   it("should call register API with signup details", async () => {
     authAPI.register.mockResolvedValue({
-      data: {
-        message: "Registration successful",
-      },
+      data: { message: "Registration successful" },
     });
 
     renderSignup();
+    fillSignupForm();
 
-    fireEvent.change(screen.getByLabelText(/name/i), {
-      target: { value: "Test User" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/email/i), {
-      target: { value: "test@example.com" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "password123" },
-    });
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /sign up|register/i })
-    );
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
 
     await waitFor(() => {
-      expect(authAPI.register).toHaveBeenCalledWith(
-        expect.objectContaining({
-          name: "Test User",
-          email: "test@example.com",
-          password: "password123",
-        })
-      );
+      expect(authAPI.register).toHaveBeenCalledWith({
+        name: "Test User",
+        email: "test@example.com",
+        password: "password123",
+        role: "user",
+      });
     });
   });
 
   it("should display success message after registration", async () => {
     authAPI.register.mockResolvedValue({
-      data: {
-        message: "Registration successful",
-      },
+      data: { message: "Registration successful" },
     });
 
     renderSignup();
+    fillSignupForm();
 
-    fireEvent.change(screen.getByLabelText(/name/i), {
-      target: { value: "Test User" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/email/i), {
-      target: { value: "test@example.com" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "password123" },
-    });
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /sign up|register/i })
-    );
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
 
     expect(
       await screen.findByText(/registration successful/i)
@@ -162,25 +129,64 @@ describe("Signup Page Tests", () => {
     });
 
     renderSignup();
+    fillSignupForm();
 
-    fireEvent.change(screen.getByLabelText(/name/i), {
-      target: { value: "Test User" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/email/i), {
-      target: { value: "test@example.com" },
-    });
-
-    fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "password123" },
-    });
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /sign up|register/i })
-    );
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
 
     expect(
       await screen.findByText(/email already exists/i)
     ).toBeInTheDocument();
+  });
+
+  it("should show validation error when fields are empty", async () => {
+    renderSignup();
+
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
+
+    expect(
+      await screen.findByText(/please fill in all fields/i)
+    ).toBeInTheDocument();
+
+    expect(authAPI.register).not.toHaveBeenCalled();
+  });
+
+  it("should show error when passwords do not match", async () => {
+    renderSignup();
+
+    fillSignupForm();
+
+    fireEvent.change(screen.getByLabelText(/confirm password/i), {
+      target: { value: "different123" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
+
+    expect(
+      await screen.findByText(/passwords do not match/i)
+    ).toBeInTheDocument();
+
+    expect(authAPI.register).not.toHaveBeenCalled();
+  });
+
+  it("should show error when password is shorter than 6 characters", async () => {
+    renderSignup();
+
+    fillSignupForm();
+
+    fireEvent.change(screen.getByLabelText(/^password$/i), {
+      target: { value: "123" },
+    });
+
+    fireEvent.change(screen.getByLabelText(/confirm password/i), {
+      target: { value: "123" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
+
+    expect(
+      await screen.findByText(/password must be at least 6 characters/i)
+    ).toBeInTheDocument();
+
+    expect(authAPI.register).not.toHaveBeenCalled();
   });
 });

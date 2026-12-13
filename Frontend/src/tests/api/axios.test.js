@@ -181,7 +181,7 @@ describe("Axios API Tests", () => {
 
   describe("Event APIs", () => {
     it("should fetch all events", () => {
-      eventAPI.getAll();
+      eventAPI.getUpcoming();
 
       expect(mockApi.get).toHaveBeenCalledWith("/events");
     });
