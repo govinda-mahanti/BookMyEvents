@@ -1,3 +1,4 @@
+
 import { jest } from "@jest/globals";
 import request from "supertest";
 import mongoose from "mongoose";
@@ -181,9 +182,7 @@ describe("Event API", () => {
 
   describe("GET /api/events", () => {
     test("Should return all upcoming events", async () => {
-      const res = await request(app)
-        .get("/api/events")
-        .set("Authorization", `Bearer ${userToken}`);
+      const res = await request(app).get("/api/events");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.success).toBe(true);
@@ -201,9 +200,7 @@ describe("Event API", () => {
         createdBy: admin._id,
       });
 
-      const res = await request(app)
-        .get("/api/events")
-        .set("Authorization", `Bearer ${userToken}`);
+      const res = await request(app).get("/api/events");
 
       expect(res.statusCode).toBe(200);
 
@@ -214,10 +211,11 @@ describe("Event API", () => {
       expect(pastEvent).toBeUndefined();
     });
 
-    test("Should reject requests without authentication", async () => {
+    test("Should allow requests without authentication", async () => {
       const res = await request(app).get("/api/events");
 
-      expect(res.statusCode).toBe(401);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
     });
   });
 
@@ -228,8 +226,7 @@ describe("Event API", () => {
   describe("GET /api/events/search", () => {
     test("Should search events by name", async () => {
       const res = await request(app)
-        .get("/api/events/search?name=Tech")
-        .set("Authorization", `Bearer ${userToken}`);
+        .get("/api/events/search?name=Tech");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events.length).toBeGreaterThan(0);
@@ -237,8 +234,7 @@ describe("Event API", () => {
 
     test("Should search events by venue", async () => {
       const res = await request(app)
-        .get("/api/events/search?venue=Bengaluru")
-        .set("Authorization", `Bearer ${userToken}`);
+        .get("/api/events/search?venue=Bengaluru");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events.length).toBeGreaterThan(0);
@@ -246,19 +242,16 @@ describe("Event API", () => {
 
     test("Should search events by category", async () => {
       const res = await request(app)
-        .get("/api/events/search?category=Technology")
-        .set("Authorization", `Bearer ${userToken}`);
+        .get("/api/events/search?category=Technology");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events.length).toBeGreaterThan(0);
     });
 
     test("Should search events by date range", async () => {
-      const res = await request(app)
-        .get(
-          "/api/events/search?startDate=2027-01-01&endDate=2027-12-31"
-        )
-        .set("Authorization", `Bearer ${userToken}`);
+      const res = await request(app).get(
+        "/api/events/search?startDate=2027-01-01&endDate=2027-12-31"
+      );
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events.length).toBeGreaterThan(0);
@@ -266,8 +259,7 @@ describe("Event API", () => {
 
     test("Should search events by price range", async () => {
       const res = await request(app)
-        .get("/api/events/search?minPrice=100&maxPrice=500")
-        .set("Authorization", `Bearer ${userToken}`);
+        .get("/api/events/search?minPrice=100&maxPrice=500");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events.length).toBeGreaterThan(0);
@@ -275,18 +267,18 @@ describe("Event API", () => {
 
     test("Should return an empty array when no events match", async () => {
       const res = await request(app)
-        .get("/api/events/search?name=NonExistingEvent")
-        .set("Authorization", `Bearer ${userToken}`);
+        .get("/api/events/search?name=NonExistingEvent");
 
       expect(res.statusCode).toBe(200);
       expect(res.body.events).toEqual([]);
     });
 
-    test("Should reject search without authentication", async () => {
+    test("Should allow search without authentication", async () => {
       const res = await request(app)
         .get("/api/events/search?name=Tech");
 
-      expect(res.statusCode).toBe(401);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
     });
   });
 

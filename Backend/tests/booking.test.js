@@ -89,12 +89,12 @@ beforeEach(async () => {
   eventId = event._id.toString();
 });
 
-// POST /api/events/:id/book
+// POST /api/bookings/:id/book
 
-describe("POST /api/events/:id/book", () => {
+describe("POST /api/bookings/:id/book", () => {
   test("Should book tickets successfully", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
@@ -111,7 +111,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should not book tickets without authentication", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .send({
         tickets: 2,
       });
@@ -121,7 +121,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should not book more tickets than available seats", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 101,
@@ -132,7 +132,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should reject zero tickets", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 0,
@@ -143,7 +143,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should reject negative tickets", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: -2,
@@ -154,7 +154,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should reject missing ticket quantity", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({});
 
@@ -163,7 +163,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should reject decimal ticket quantity", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 1.5,
@@ -176,7 +176,7 @@ describe("POST /api/events/:id/book", () => {
     const fakeId = new mongoose.Types.ObjectId();
 
     const res = await request(app)
-      .post(`/api/events/${fakeId}/book`)
+      .post(`/api/bookings/${fakeId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
@@ -187,7 +187,7 @@ describe("POST /api/events/:id/book", () => {
 
   test("Should reject an invalid event ID", async () => {
     const res = await request(app)
-      .post("/api/events/invalid-id/book")
+      .post("/api/bookings/invalid-id/book")
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
@@ -205,7 +205,7 @@ describe("POST /api/events/:id/book", () => {
     });
 
     const res = await request(app)
-      .post(`/api/events/${pastEvent._id}/book`)
+      .post(`/api/bookings/${pastEvent._id}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
@@ -215,12 +215,12 @@ describe("POST /api/events/:id/book", () => {
   });
 });
 
-// POST /api/events/:id/add-seats
+// POST /api/bookings/:id/add-seats
 
-describe("POST /api/events/:id/add-seats", () => {
+describe("POST /api/bookings/:id/add-seats", () => {
   test("Should add seats as admin", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
         seats: 50,
@@ -237,7 +237,7 @@ describe("POST /api/events/:id/add-seats", () => {
 
   test("Should not add seats as a normal user", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         seats: 50,
@@ -248,7 +248,7 @@ describe("POST /api/events/:id/add-seats", () => {
 
   test("Should reject adding seats without authentication", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .send({
         seats: 50,
       });
@@ -258,7 +258,7 @@ describe("POST /api/events/:id/add-seats", () => {
 
   test("Should reject zero seats", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
         seats: 0,
@@ -269,7 +269,7 @@ describe("POST /api/events/:id/add-seats", () => {
 
   test("Should reject negative seats", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
         seats: -10,
@@ -280,7 +280,7 @@ describe("POST /api/events/:id/add-seats", () => {
 
   test("Should reject decimal seat quantity", async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/add-seats`)
+      .post(`/api/bookings/${eventId}/add-seats`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
         seats: 2.5,
@@ -293,7 +293,7 @@ describe("POST /api/events/:id/add-seats", () => {
     const fakeId = new mongoose.Types.ObjectId();
 
     const res = await request(app)
-      .post(`/api/events/${fakeId}/add-seats`)
+      .post(`/api/bookings/${fakeId}/add-seats`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
         seats: 50,
@@ -308,7 +308,7 @@ describe("POST /api/events/:id/add-seats", () => {
 describe("GET /api/bookings/me", () => {
   test("Should return the logged-in user's bookings", async () => {
     await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
@@ -326,14 +326,14 @@ describe("GET /api/bookings/me", () => {
 
   test("Should return only the logged-in user's bookings", async () => {
     await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
       });
 
     await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${anotherUserToken}`)
       .send({
         tickets: 3,
@@ -369,7 +369,7 @@ describe("GET /api/bookings/me", () => {
 describe("POST /api/bookings/:id/cancel", () => {
   beforeEach(async () => {
     const res = await request(app)
-      .post(`/api/events/${eventId}/book`)
+      .post(`/api/bookings/${eventId}/book`)
       .set("Authorization", `Bearer ${userToken}`)
       .send({
         tickets: 2,
