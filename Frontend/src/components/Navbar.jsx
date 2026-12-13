@@ -1,151 +1,161 @@
-
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { Menu, X, UserRound, CalendarDays } from "lucide-react";
+import { ArrowRight, Menu, Search, UserRound, X } from "lucide-react";
+
+import Logo from "./Logo";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const navigate = useNavigate();
 
-  const { isAuthenticated, user } = useSelector(
-    (state) => state.auth
-  );
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Events", path: "/events" },
-    { name: "About", path: "/about" },
+ 
+
   ];
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors ${
-      isActive
-        ? "text-indigo-600"
-        : "text-gray-600 hover:text-indigo-600"
+    `relative pb-1 text-[15px] font-semibold transition-colors ${
+      isActive ? "text-[#F04E59]" : "text-[#211A1D] hover:text-[#F04E59]"
     }`;
 
+  
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#211A1D]/10 bg-[#FBF7EE]/95 backdrop-blur-md">
       <nav
         className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8"
         aria-label="Main navigation"
       >
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          aria-label="Eventify Home"
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-            <CalendarDays size={23} />
-          </div>
+        <Logo onClick={() => setIsMenuOpen(false)} />
 
-          <span className="text-2xl font-bold tracking-tight text-gray-900">
-            Event<span className="text-indigo-600">ify</span>
-          </span>
-        </Link>
-
-        {/* Desktop Navigation */}
+        {/* Desktop links */}
         <div className="hidden items-center gap-9 md:flex">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={linkClass}
-            >
-              {link.name}
+            <NavLink key={link.path} to={link.path} end className={linkClass}>
+              {({ isActive }) => (
+                <>
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[2.5px] rounded-full bg-[#F04E59]" />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </div>
 
-        {/* Desktop Authentication */}
+        {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
+       
+
           {isAuthenticated ? (
-            <Link
-              to="/profile"
-              aria-label="Profile"
-              title={user?.name || "My Profile"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600"
-            >
-              <UserRound size={21} />
-            </Link>
+            <>
+              <Link
+                to="/profile"
+                aria-label="Profile"
+                title={user?.name || "My Profile"}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#211A1D]/10 bg-white/60 text-[#211A1D] transition hover:border-[#F04E59] hover:text-[#F04E59]"
+              >
+                <UserRound size={21} />
+              </Link>
+
+              <Link
+                to="/events"
+                className="inline-flex items-center gap-2 rounded-full bg-[#211A1D] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+              >
+                Book Event
+                <ArrowRight size={16} />
+              </Link>
+            </>
           ) : (
             <>
               <Link
                 to="/login"
-                className="rounded-lg px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-100"
+                className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#211A1D] transition hover:text-[#F04E59]"
               >
                 Login
               </Link>
 
               <Link
                 to="/signup"
-                className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-full bg-[#211A1D] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
               >
                 Sign Up
+                <ArrowRight size={16} />
               </Link>
             </>
           )}
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile button */}
         <button
           type="button"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/60 text-[#211A1D] md:hidden"
         >
-          {isMenuOpen ? <X size={25} /> : <Menu size={25} />}
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-5 py-5 shadow-lg md:hidden">
-          <div className="flex flex-col gap-5">
+        <div className="border-t border-[#211A1D]/10 bg-[#FBF7EE] px-5 py-5 shadow-lg md:hidden">
+          
+
+          <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
-                className={linkClass}
+                end
                 onClick={() => setIsMenuOpen(false)}
+                className={({ isActive }) =>
+                  `rounded-xl px-3 py-3 font-semibold ${
+                    isActive ? "bg-[#F04E59]/10 text-[#F04E59]" : "text-[#211A1D]"
+                  }`
+                }
               >
                 {link.name}
               </NavLink>
             ))}
+          </div>
 
-            <div className="flex flex-col gap-3 border-t border-gray-100 pt-4">
-              {isAuthenticated ? (
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#211A1D]/10 pt-4">
+            {isAuthenticated ? (
+              <Link
+                to="/profile"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-full bg-[#0E9AA7]/10 px-4 py-3 font-semibold text-[#0E9AA7]"
+              >
+                <UserRound size={19} />
+                My Profile
+              </Link>
+            ) : (
+              <>
                 <Link
-                  to="/profile"
+                  to="/login"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-lg bg-indigo-50 px-4 py-3 font-semibold text-indigo-600"
+                  className="rounded-full border-2 border-[#211A1D]/20 px-4 py-3 text-center font-semibold"
                 >
-                  <UserRound size={19} />
-                  My Profile
+                  Login
                 </Link>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="rounded-lg border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700"
-                  >
-                    Login
-                  </Link>
-
-                  <Link
-                    to="/signup"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="rounded-lg bg-indigo-600 px-4 py-3 text-center font-semibold text-white hover:bg-indigo-700"
-                  >
-                    Sign Up
-                  </Link>
-                </>
-              )}
-            </div>
+                <Link
+                  to="/signup"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="rounded-full bg-[#F04E59] px-4 py-3 text-center font-semibold text-white"
+                >
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}

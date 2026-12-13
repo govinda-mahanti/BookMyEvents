@@ -9,7 +9,6 @@ import Profile from "./pages/Profile";
 import Events from "./pages/Events";
 
 import AdminLayout from "./admin/AdminLayout";
-import AdminDashboard from "./admin/AdminDashboard";
 import AdminEvents from "./admin/AdminEvents";
 
 
@@ -45,8 +44,7 @@ function App() {
       {/* Admin Only Routes */}
       {/* <Route element={<AdminRoute />}> */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
-          <Route path="events" element={<AdminEvents />} />
+          <Route index element={<AdminEvents />} />
         </Route>
       {/* </Route> */}
     </Routes>
