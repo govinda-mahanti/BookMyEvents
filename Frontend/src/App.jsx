@@ -4,6 +4,9 @@ import { useSelector } from "react-redux";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Home from "./pages/Home";
+import MainLayout from "./components/MainLayout";
+import Profile from "./pages/Profile";
+import Events from "./pages/Events";
 
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
@@ -31,10 +34,14 @@ function App() {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
+     
       {/* Admin Only Routes */}
       {/* <Route element={<AdminRoute />}> */}
         <Route path="/admin" element={<AdminLayout />}>
