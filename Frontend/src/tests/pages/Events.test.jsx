@@ -1,4 +1,3 @@
-
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   render,
@@ -8,9 +7,6 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-
 import Events from "../../pages/Events";
 import { eventAPI } from "../../api/axios";
 
@@ -18,6 +14,9 @@ vi.mock("../../api/axios", () => ({
   eventAPI: {
     getUpcoming: vi.fn(),
     searchEvents: vi.fn(),
+  },
+  bookingAPI: {
+    book: vi.fn(),
   },
 }));
 
@@ -46,47 +45,33 @@ const mockEvents = [
   },
 ];
 
-const mockStore = configureStore({
-  reducer: {
-    auth: (
-      state = {
-        isAuthenticated: true,
-        user: {
-          _id: "user123",
-          name: "Govinda Mahanti",
-          role: "user",
-        },
-      }
-    ) => state,
-  },
-});
-
 const renderEvents = () =>
   render(
-    <Provider store={mockStore}>
-      <MemoryRouter>
-        <Events />
-      </MemoryRouter>
-    </Provider>
+    <MemoryRouter>
+      <Events />
+    </MemoryRouter>
   );
+
+const mockSuccessfulEvents = () => {
+  eventAPI.getUpcoming.mockResolvedValue({
+    data: {
+      success: true,
+      events: mockEvents,
+    },
+  });
+
+  eventAPI.searchEvents.mockResolvedValue({
+    data: {
+      success: true,
+      events: mockEvents,
+    },
+  });
+};
 
 describe("Events Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-
-    eventAPI.getUpcoming.mockResolvedValue({
-      data: {
-        success: true,
-        events: mockEvents,
-      },
-    });
-
-    eventAPI.searchEvents.mockResolvedValue({
-      data: {
-        success: true,
-        events: mockEvents,
-      },
-    });
+    mockSuccessfulEvents();
   });
 
   it("should render the Events page heading", () => {
@@ -102,75 +87,85 @@ describe("Events Page", () => {
   it("should fetch upcoming events when the page loads", async () => {
     renderEvents();
 
-    await waitFor(() => {
-      expect(eventAPI.getUpcoming).toHaveBeenCalledTimes(1);
-    });
+    await waitFor(
+      () => {
+        expect(eventAPI.getUpcoming).toHaveBeenCalledTimes(1);
+      },
+      { timeout: 2000 }
+    );
   });
 
   it("should display all available events", async () => {
     renderEvents();
 
-    expect(
-      await screen.findByText("Tech Conference")
-    ).toBeInTheDocument();
+    const techHeadings = await screen.findAllByRole("heading", {
+      name: "Tech Conference",
+    });
 
-    expect(
-      screen.getByText("Music Festival")
-    ).toBeInTheDocument();
+    const musicHeadings = await screen.findAllByRole("heading", {
+      name: "Music Festival",
+    });
+
+    expect(techHeadings.length).toBeGreaterThan(0);
+    expect(musicHeadings.length).toBeGreaterThan(0);
   });
 
   it("should display event details", async () => {
     renderEvents();
 
-    await screen.findByText("Tech Conference");
+    const techHeadings = await screen.findAllByRole("heading", {
+      name: "Tech Conference",
+    });
 
-    expect(screen.getByText("Bengaluru")).toBeInTheDocument();
+    const eventCard = techHeadings[0].closest("article");
 
-    expect(
-      screen.getAllByText("Technology").length
-    ).toBeGreaterThan(0);
+    expect(eventCard).not.toBeNull();
 
-    expect(screen.getByText(/500/)).toBeInTheDocument();
-  });
+expect(within(eventCard).getAllByText("Bengaluru").length).toBeGreaterThan(0);
+   expect(
+  within(eventCard).getAllByText("Technology")
+).toHaveLength(2);;
 
-  it("should display a search input", () => {
+expect(within(eventCard).getAllByText(/500/)).toHaveLength(2);  });
+
+  it("should display the event name search input", () => {
     renderEvents();
 
     expect(
-      screen.getByPlaceholderText(/search events/i)
+      screen.getByRole("textbox", {
+        name: /event name/i,
+      })
     ).toBeInTheDocument();
   });
 
-  it("should search events by name", async () => {
+  it("should search events by name automatically", async () => {
     renderEvents();
 
-    await screen.findByText("Tech Conference");
-
-    fireEvent.change(
-      screen.getByPlaceholderText(/search events/i),
-      {
-        target: { value: "Tech" },
-      }
-    );
-
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /search events/i,
-      })
-    );
-
-    await waitFor(() => {
-      expect(eventAPI.searchEvents).toHaveBeenCalledWith({
-        name: "Tech",
-      });
+    const searchInput = screen.getByRole("textbox", {
+      name: /event name/i,
     });
+
+    fireEvent.change(searchInput, {
+      target: { value: "Tech" },
+    });
+
+    await waitFor(
+      () => {
+        expect(eventAPI.searchEvents).toHaveBeenCalledWith({
+          name: "Tech",
+        });
+      },
+      { timeout: 2500 }
+    );
   });
 
   it("should display category filter", () => {
     renderEvents();
 
     expect(
-      screen.getByLabelText(/category/i)
+      screen.getByRole("combobox", {
+        name: /category/i,
+      })
     ).toBeInTheDocument();
   });
 
@@ -178,7 +173,9 @@ describe("Events Page", () => {
     renderEvents();
 
     expect(
-      screen.getByLabelText(/venue/i)
+      screen.getByRole("textbox", {
+        name: /venue/i,
+      })
     ).toBeInTheDocument();
   });
 
@@ -186,11 +183,15 @@ describe("Events Page", () => {
     renderEvents();
 
     expect(
-      screen.getByLabelText(/minimum price|min price/i)
+      screen.getByRole("spinbutton", {
+        name: /minimum price/i,
+      })
     ).toBeInTheDocument();
 
     expect(
-      screen.getByLabelText(/maximum price|max price/i)
+      screen.getByRole("spinbutton", {
+        name: /maximum price/i,
+      })
     ).toBeInTheDocument();
   });
 
@@ -205,7 +206,7 @@ describe("Events Page", () => {
     renderEvents();
 
     expect(
-      await screen.findByText(/no events found|no events available/i)
+      await screen.findByText("No events found")
     ).toBeInTheDocument();
   });
 
@@ -217,27 +218,58 @@ describe("Events Page", () => {
     renderEvents();
 
     expect(
-      await screen.findByText(/failed to fetch events/i)
-    ).toBeInTheDocument();
+      await screen.findByRole("alert")
+    ).toHaveTextContent("Failed to fetch events");
   });
 
-it("should disable booking when no seats are available", async () => {
-  renderEvents();
+  it("should disable booking when no seats are available", async () => {
+    renderEvents();
 
-  const musicEventHeading = await screen.findByRole("heading", {
-    name: "Music Festival",
+    const musicHeadings = await screen.findAllByRole("heading", {
+      name: "Music Festival",
+    });
+
+    const eventCard = musicHeadings[0].closest("article");
+
+    expect(eventCard).not.toBeNull();
+
+    const soldOutButtons = within(eventCard).getAllByRole("button", {
+      name: /sold out/i,
+    });
+
+    expect(soldOutButtons.length).toBeGreaterThan(0);
+
+    soldOutButtons.forEach((button) => {
+      expect(button).toBeDisabled();
+    });
   });
 
-  const eventCard = musicEventHeading.closest("article");
+  it("should reset filters when reset button is clicked", async () => {
+    renderEvents();
 
-  expect(eventCard).not.toBeNull();
+    const nameInput = screen.getByRole("textbox", {
+      name: /event name/i,
+    });
 
-  const soldOutLink = within(eventCard).getByRole("link", {
-    name: /sold out/i,
+    fireEvent.change(nameInput, {
+      target: { value: "Tech" },
+    });
+
+    expect(nameInput).toHaveValue("Tech");
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /reset filters/i,
+      })
+    );
+
+    expect(nameInput).toHaveValue("");
+
+    await waitFor(
+      () => {
+        expect(eventAPI.getUpcoming).toHaveBeenCalled();
+      },
+      { timeout: 2000 }
+    );
   });
-
-  expect(soldOutLink).toHaveAttribute("aria-disabled", "true");
-
-  expect(soldOutLink).toHaveClass("cursor-not-allowed");
-});
 });
