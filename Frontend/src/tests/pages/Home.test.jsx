@@ -63,7 +63,7 @@ describe("Home Page", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /discover events.*create memories/i,
+        name: /your next.*event awaits/i,
       })
     ).toBeInTheDocument();
   });
@@ -74,12 +74,14 @@ describe("Home Page", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /discover events.*create memories/i,
+        name: /your next.*event awaits/i,
       })
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText("Discover experiences around you")
+      screen.getByText(
+        "From concerts to conferences, find and book the best events near you."
+      )
     ).toBeInTheDocument();
   });
 
@@ -99,14 +101,26 @@ describe("Home Page", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Popular Categories",
+        name: "Browse by Category",
       })
     ).toBeInTheDocument();
 
-    expect(screen.getByText("Technology")).toBeInTheDocument();
-    expect(screen.getByText("Music")).toBeInTheDocument();
-    expect(screen.getByText("Business")).toBeInTheDocument();
-    expect(screen.getByText("Sports")).toBeInTheDocument();
+    const categories = [
+      "Concerts",
+      "Theatre",
+      "Parties",
+      "Conferences",
+      "Sports",
+      "Gaming",
+      "Workshops",
+      "& More",
+    ];
+
+    categories.forEach((category) => {
+      expect(
+        screen.getByRole("link", { name: category })
+      ).toBeInTheDocument();
+    });
   });
 
   it("should display featured events section", () => {
@@ -131,12 +145,12 @@ describe("Home Page", () => {
     renderHome();
 
     expect(
-      await screen.findByText("Tech Conference")
-    ).toBeInTheDocument();
+      await screen.findAllByText("Tech Conference")
+    ).not.toHaveLength(0);
 
     expect(
-      screen.getByText("Music Festival")
-    ).toBeInTheDocument();
+      await screen.findAllByText("Music Festival")
+    ).not.toHaveLength(0);
   });
 
   it("should display event prices", async () => {
@@ -147,7 +161,7 @@ describe("Home Page", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText("₹800")
+      await screen.findByText("₹800")
     ).toBeInTheDocument();
   });
 
@@ -173,7 +187,7 @@ describe("Home Page", () => {
     renderHome();
 
     expect(
-      await screen.findByText("No featured events available")
+      await screen.findByText("No events yet")
     ).toBeInTheDocument();
   });
 });

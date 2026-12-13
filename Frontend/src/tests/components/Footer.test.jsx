@@ -20,13 +20,20 @@ describe("Footer Component", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
-  it("should display the Eventify logo", () => {
-    renderFooter();
-
-    expect(
-      screen.getByRole("link", { name: "Eventify", exact: true })
-    ).toHaveAttribute("href", "/");
+ 
+it("should display the BookMyEvent logo", () => {
+renderFooter();
+  const logo = screen.getByRole("link", {
+    name: "BookMyEvent Home",
   });
+
+  expect(logo).toBeInTheDocument();
+  expect(logo).toHaveAttribute("href", "/");
+
+  expect(screen.getByText("BookMy")).toBeInTheDocument();
+  expect(screen.getByText("Event")).toBeInTheDocument();
+});
+
 
   it("should display navigation links", () => {
     renderFooter();
@@ -52,7 +59,7 @@ describe("Footer Component", () => {
     renderFooter();
 
     expect(screen.getByText("Contact Us")).toBeInTheDocument();
-    expect(screen.getByText("support@eventify.com")).toBeInTheDocument();
+    expect(screen.getByText("support@BookMyEvents.com")).toBeInTheDocument();
     expect(screen.getByText("+91 12345 67890")).toBeInTheDocument();
     expect(screen.getByText("Bengaluru, India")).toBeInTheDocument();
   });
@@ -61,7 +68,7 @@ describe("Footer Component", () => {
     renderFooter();
 
     expect(
-      screen.getByText(/Eventify\. All rights reserved\./)
+      screen.getByText(/BookMyEvents\. All rights reserved\./)
     ).toBeInTheDocument();
   });
 });

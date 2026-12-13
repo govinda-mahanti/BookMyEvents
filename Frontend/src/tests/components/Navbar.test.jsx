@@ -44,12 +44,12 @@ describe("Navbar Component", () => {
     renderNavbar();
 
     expect(
-      screen.getByRole("link", { name: "Eventify Home" })
+      screen.getByRole("link", { name: "BookMyEvent Home" })
     ).toBeInTheDocument();
   });
 
   // Navigation links
-  it("should display Home, Events and About links", () => {
+  it("should display Home, Events links", () => {
     renderNavbar();
 
     expect(
@@ -60,9 +60,6 @@ describe("Navbar Component", () => {
       screen.getByRole("link", { name: "Events", exact: true })
     ).toHaveAttribute("href", "/events");
 
-    expect(
-      screen.getByRole("link", { name: "About", exact: true })
-    ).toHaveAttribute("href", "/about");
   });
 
   // Logged-out user
