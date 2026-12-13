@@ -1,0 +1,191 @@
+TEST REPORT — BOOKMYEVENTS FRONTEND
+
+Test Date: 14 December 2026
+Project: BookMyEvents Frontend
+Test Runner: Vitest
+Testing Library: React Testing Library
+Coverage Provider: V8
+
+1. TEST EXECUTION SUMMARY
+-------------------------
+
+Test Files:       12 passed, 12 total
+Tests:            114 passed, 114 total
+Failed Tests:     0
+Test Duration:    15.83 seconds
+Overall Result:   PASS
+
+2. CODE COVERAGE
+----------------
+
+Metric                 Coverage
+Statements              71.15%
+Branches                57.26%
+Functions               67.62%
+Lines                   73.19%
+
+3. COVERAGE BY MODULE
+---------------------
+
+Module / File             Statements  Branches  Functions  Lines
+Overall                   71.15%      57.26%    67.62%     73.19%
+App.jsx                    0.00%       0.00%     0.00%      0.00%
+AdminEvents.jsx           62.71%      41.30%    70.27%     63.96%
+AdminLayout.jsx            0.00%     100.00%     0.00%      0.00%
+AdminSidebar.jsx           0.00%       0.00%     0.00%      0.00%
+AdminTopbar.jsx            0.00%     100.00%     0.00%      0.00%
+CreateEvent.jsx           80.76%      57.14%    85.71%     80.00%
+EventDetailsCard.jsx      77.02%      59.15%    75.00%     76.38%
+axios.js                 100.00%     100.00%   100.00%    100.00%
+Footer.jsx                95.23%     100.00%    90.00%     95.23%
+Logo.jsx                 100.00%     100.00%   100.00%    100.00%
+MainLayout.jsx             0.00%     100.00%     0.00%      0.00%
+Navbar.jsx                60.00%      55.55%    38.46%     57.89%
+Events.jsx                64.66%      59.86%    60.00%     69.23%
+Home.jsx                  56.12%      43.83%    57.50%     58.57%
+Login.jsx                 89.83%      71.42%    80.00%     91.37%
+Profile.jsx               87.35%      67.67%    91.30%     91.25%
+Signup.jsx                95.52%      86.36%    82.35%     98.38%
+authSlice.js             100.00%     100.00%   100.00%    100.00%
+store.js                   0.00%     100.00%   100.00%      0.00%
+
+4. TESTED FUNCTIONAL AREAS
+--------------------------
+
+Authentication:
+- Login page rendering and input validation.
+- Login API integration.
+- Successful login and error handling.
+- Admin and normal user role-based redirection.
+- Signup form rendering and input handling.
+- Registration API integration.
+- Empty field validation.
+- Password mismatch validation.
+- Minimum password length validation.
+- Registration success and failure messages.
+
+Redux Authentication:
+- Initial authentication state.
+- Storing user credentials after login.
+- Saving user and JWT token in localStorage.
+- Admin role management.
+- Normal user role management.
+- Logout functionality.
+- Removing authentication data from localStorage.
+- Handling unknown Redux actions.
+
+API / Axios:
+- Axios instance configuration.
+- Exporting Axios instance.
+- JWT request interceptor.
+- Attaching JWT token to request headers.
+- Handling requests without authentication tokens.
+- Interceptor error handling.
+- Authentication API requests.
+- Event API requests.
+- Booking API requests.
+- Multipart form data for event creation.
+
+Events:
+- Events page rendering.
+- Fetching upcoming events.
+- Displaying available events.
+- Searching events by name.
+- Category and venue filters.
+- Price filtering.
+- Resetting filters.
+- Event details display.
+- Empty event state.
+- API error handling.
+- Disabling booking when seats are unavailable.
+
+Admin Event Management:
+- Admin events page rendering.
+- Fetching and displaying events.
+- Displaying event venues and images.
+- Opening and closing Create Event popup.
+- Creating new events.
+- Updating existing events.
+- Deleting events.
+- Opening and closing event details popup.
+- Updating event details.
+- Handling API errors.
+
+Profile:
+- Profile page rendering.
+- Displaying user information.
+- Fetching user bookings.
+- Displaying booking details.
+- Cancelling bookings.
+- Removing cancelled bookings from the list.
+- Empty booking state.
+- Handling booking API errors.
+
+Components:
+- Navbar rendering.
+- Logo display.
+- Home and Events navigation links.
+- Login and Signup links for logged-out users.
+- Profile display for authenticated users.
+- Footer rendering.
+- Footer navigation links.
+- Contact information.
+- Copyright information.
+- Event details card rendering.
+- Event image display.
+
+5. API RESPONSE VALIDATION
+--------------------------
+
+The frontend tests verify API integration and expected application behavior, including:
+- Successful authentication requests.
+- Registration and login API calls.
+- Event fetching, creation, updating and deletion.
+- Booking and cancellation requests.
+- JWT authorization headers.
+- API failure handling and error messages.
+
+Note: The supplied frontend test logs do not provide a separate summary
+of HTTP status codes.
+
+6. TEST WARNINGS AND OBSERVATIONS
+---------------------------------
+
+- React displayed act(...) warnings during tests involving asynchronous
+  state updates.
+- Warnings appeared in AdminEvents, Profile and Home component tests.
+- These warnings did not cause test failures.
+- All 114 tests passed successfully.
+- Some application components have 0% coverage because they were not
+  executed by the current test suite.
+- Overall branch coverage is 57.26%, indicating opportunities for
+  additional conditional-path testing.
+
+7. COMMANDS TO RUN
+------------------
+
+Run frontend tests:
+
+    npm run test
+
+Generate frontend coverage:
+
+    npm run test -- --coverage
+
+Run tests in watch mode (if configured):
+
+    npm run test -- --watch
+
+Start frontend development server:
+
+    npm run dev
+
+8. CONCLUSION
+-------------
+
+All 12 frontend test files passed successfully, with 114 out of 114
+tests passing and zero failed tests.
+
+
+
+Final Result: PASS — 114/114 frontend tests successful.

@@ -1,0 +1,139 @@
+TEST REPORT — BOOKMYEVENTS BACKEND
+==================================
+
+Test Date: 14 December 2026
+Project: BookMyEvents Backend
+Test Runner: Jest
+Coverage Provider: Jest Coverage (V8)
+
+1. TEST EXECUTION SUMMARY
+-------------------------
+
+Test Suites:       3 passed, 3 total
+Tests:             63 passed, 63 total
+Failed Tests:      0
+Snapshots:         0
+Test Duration:     5.979 seconds (npm run test)
+Coverage Run:      7.04 seconds (npm run test:coverage)
+
+Overall Result: PASS
+
+2. CODE COVERAGE
+----------------
+
+Metric                 Coverage
+Statements              80.14%
+Branches                76.30%
+Functions               76.92%
+Lines                   80.43%
+
+3. COVERAGE BY MODULE
+---------------------
+
+Module / File                    Statements  Branches  Functions  Lines
+Overall                          80.14%      76.30%    76.92%     80.43%
+src/app.js                       71.42%      50.00%    50.00%     71.42%
+auth.controller.js               80.00%      82.60%    100.00%    80.00%
+booking.controller.js            86.20%      87.50%    100.00%    86.20%
+event.controller.js              78.78%      74.44%    100.00%    78.78%
+auth.middleware.js               88.23%      90.00%    100.00%    88.23%
+error.middleware.js              25.00%       0.00%      0.00%    25.00%
+notFound.middleware.js            50.00%     100.00%      0.00%    50.00%
+upload.middleware.js              83.33%      50.00%    100.00%    83.33%
+booking.model.js                 100.00%     100.00%    100.00%   100.00%
+event.model.js                   100.00%     100.00%    100.00%   100.00%
+user.model.js                     87.50%      50.00%    100.00%   100.00%
+auth.routes.js                   100.00%     100.00%    100.00%   100.00%
+booking.routes.js                100.00%     100.00%    100.00%   100.00%
+event.routes.js                  100.00%     100.00%    100.00%   100.00%
+generateToken.js                 100.00%     100.00%    100.00%   100.00%
+uploadToCloudinary.js             14.28%       0.00%      0.00%    14.28%
+
+4. TESTED FUNCTIONAL AREAS
+--------------------------
+
+Authentication:
+- User registration success and validation failures.
+- Duplicate email handling.
+- User login success and invalid credential handling.
+
+Events:
+- Admin event creation.
+- Authorization checks for admin-only operations.
+- Fetching and searching events.
+- Search by name, venue, category, date range, and price range.
+- Updating and deleting events.
+- Invalid IDs, missing events, and invalid update data.
+
+Bookings:
+- Booking event tickets.
+- Authentication and authorization checks.
+- Invalid ticket requests and invalid event IDs.
+- Adding seats to events.
+- Fetching the logged-in user's bookings.
+- Cancelling bookings.
+- Handling missing bookings and repeated cancellation attempts.
+
+5. API RESPONSE VALIDATION
+--------------------------
+
+The test logs show successful and expected error responses, including:
+- 200 OK
+- 201 Created
+- 400 Bad Request
+- 401 Unauthorized
+- 403 Forbidden
+- 404 Not Found
+- 409 Conflict
+
+6. SERVER STARTUP / MANUAL REQUEST LOGS
+---------------------------------------
+
+The development server started successfully using:
+
+    npm run dev
+
+Observed startup message:
+
+    Server running on port 5000
+
+The supplied runtime logs also show successful GET /api/events responses
+(200 OK and 304 Not Modified).
+
+These are startup and request-log observations, not a separate automated
+end-to-end test count.
+
+7. WARNINGS AND COVERAGE NOTES
+------------------------------
+
+- Node displayed an ExperimentalWarning for --experimental-vm-modules.
+- dotenv and Cloudinary configuration messages appeared in the test output.
+- These messages did not cause test failures.
+- Coverage is not 100%. The report identifies areas for additional tests,
+  especially error.middleware.js and uploadToCloudinary.js.
+
+8. COMMANDS TO RUN
+------------------
+
+Run backend tests:
+
+    npm run test
+
+Generate backend coverage:
+
+    npm run test:coverage
+
+Start development server:
+
+    npm run dev
+
+9. CONCLUSION
+-------------
+
+All 3 backend test suites passed, with 63 out of 63 tests successful.
+The backend achieved 80.14% statement coverage and 80.43% line coverage
+in the supplied coverage run.
+
+The tested authentication, event, and booking API flows passed.
+Additional tests can improve coverage of error handling and Cloudinary
+upload utility paths.
