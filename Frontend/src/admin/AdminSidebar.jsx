@@ -19,26 +19,6 @@ const menuItems = [
     path: "/admin",
     icon: LayoutDashboard,
   },
-  {
-    name: "Manage Events",
-    path: "/admin/events",
-    icon: CalendarDays,
-  },
-  {
-    name: "Bookings",
-    path: "/admin/bookings",
-    icon: Ticket,
-  },
-  {
-    name: "Users",
-    path: "/admin/users",
-    icon: Users,
-  },
-  {
-    name: "Settings",
-    path: "/admin/settings",
-    icon: Settings,
-  },
 ];
 
 const AdminSidebar = ({ isOpen, setIsOpen }) => {
@@ -54,25 +34,25 @@ const AdminSidebar = ({ isOpen, setIsOpen }) => {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/10 bg-[#111111] text-white transition-transform duration-300 lg:static lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Logo */}
-        <div className="flex h-20 items-center justify-between border-b px-6">
-          <h1 className="text-2xl font-bold text-indigo-600">
-            BookMyEvents
+        <div className="flex h-20 items-center justify-between border-b border-white/10 px-6">
+          <h1 className="text-2xl font-bold text-white">
+            BookMy<span className="text-[#0E9AA7]">Events</span>
           </h1>
 
           <button
             onClick={() => setIsOpen(false)}
-            className="lg:hidden"
+            className="text-gray-400 transition hover:text-white lg:hidden"
           >
             <X size={22} />
           </button>
@@ -80,7 +60,7 @@ const AdminSidebar = ({ isOpen, setIsOpen }) => {
 
         {/* Navigation */}
         <nav className="flex-1 space-y-2 overflow-y-auto p-4">
-          <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+          <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
             Management
           </p>
 
@@ -96,8 +76,8 @@ const AdminSidebar = ({ isOpen, setIsOpen }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
                     isActive
-                      ? "bg-indigo-50 text-indigo-600"
-                      : "text-gray-600 hover:bg-gray-100"
+                      ? "bg-[#0E9AA7]/15 text-[#0E9AA7]"
+                      : "text-gray-300 hover:bg-white/10 hover:text-white"
                   }`
                 }
               >
@@ -109,10 +89,10 @@ const AdminSidebar = ({ isOpen, setIsOpen }) => {
         </nav>
 
         {/* Logout */}
-        <div className="border-t p-4">
+        <div className="border-t border-white/10 p-4">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-500 transition hover:bg-red-50"
+            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#F04E59] transition hover:bg-[#F04E59]/10"
           >
             <LogOut size={19} />
             Logout
