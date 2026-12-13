@@ -90,11 +90,9 @@ const CreateEvent = ({ onClose, onCreated }) => {
 
       const imageInput = document.getElementById("event-image");
       if (imageInput) imageInput.value = "";
-
     } catch (err) {
       setError(
-        err.response?.data?.message ||
-          "Failed to create event"
+        err.response?.data?.message || "Failed to create event"
       );
     } finally {
       setLoading(false);
@@ -102,23 +100,23 @@ const CreateEvent = ({ onClose, onCreated }) => {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
+    "w-full rounded-xl border border-[#EAE3D7] bg-white px-4 py-3 text-[#302F2B] placeholder:text-[#A49C8F] outline-none transition focus:border-[#0E9AA7] focus:ring-2 focus:ring-[#0E9AA7]/15";
 
   const labelClass =
-    "mb-2 block text-sm font-medium text-gray-700";
+    "mb-2 block text-sm font-semibold text-[#36332E]";
 
   return (
-    <div className="w-full">
+    <div className="w-full rounded-2xl bg-[#FBF7EE] p-6 shadow-lg sm:max-w-2xl ">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h2 className="text-2xl font-bold text-[#302F2B]">
           Create New Event
         </h2>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-[#817B70]">
           Enter the details to add a new event.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="event-name" className={labelClass}>
             Event Name
@@ -145,7 +143,7 @@ const CreateEvent = ({ onClose, onCreated }) => {
             onChange={handleChange}
             placeholder="Enter event description"
             rows={3}
-            className={inputClass}
+            className={`${inputClass} resize-none`}
           />
         </div>
 
@@ -237,10 +235,11 @@ const CreateEvent = ({ onClose, onCreated }) => {
             type="file"
             accept="image/*"
             onChange={handleImageChange}
-            className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+            className="w-full cursor-pointer rounded-xl border border-[#EAE3D7] bg-white p-3 text-sm text-[#817B70] file:mr-4 file:rounded-lg file:border-0 file:bg-[#DFF2F1] file:px-4 file:py-2 file:font-semibold file:text-[#0E9AA7] hover:file:bg-[#C8E9E7]"
           />
+
           {image && (
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#817B70]">
               Selected: {image.name}
             </p>
           )}
@@ -249,7 +248,7 @@ const CreateEvent = ({ onClose, onCreated }) => {
         {error && (
           <p
             role="alert"
-            className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
+            className="rounded-xl border border-[#F04E59]/20 bg-[#F04E59]/10 p-3 text-sm font-medium text-[#D93643]"
           >
             {error}
           </p>
@@ -258,17 +257,17 @@ const CreateEvent = ({ onClose, onCreated }) => {
         {success && (
           <p
             role="status"
-            className="rounded-lg bg-green-50 p-3 text-sm text-green-600"
+            className="rounded-xl border border-[#0E9AA7]/20 bg-[#DFF2F1] p-3 text-sm font-medium text-[#087D88]"
           >
             {success}
           </p>
         )}
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 pt-5">
+        <div className="flex justify-end gap-3 border-t border-[#EAE3D7] pt-5">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="rounded-xl border border-[#EAE3D7] bg-white px-5 py-2.5 text-sm font-semibold text-[#817B70] transition hover:bg-[#F3EDE2]"
           >
             Cancel
           </button>
@@ -276,7 +275,7 @@ const CreateEvent = ({ onClose, onCreated }) => {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-[#0E9AA7] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B828D] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Creating..." : "Create Event"}
           </button>

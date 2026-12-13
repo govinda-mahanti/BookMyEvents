@@ -1,4 +1,3 @@
-
 import express from "express";
 import upload from "../middlewares/upload.middleware.js";
 
@@ -17,16 +16,13 @@ import {
 
 const router = express.Router();
 
-// All event routes require authentication
-router.use(protect);
-
-// Admin routes
-router.post("/", protect, adminOnly, upload.single("image"), createEvent);
-router.put("/:id", protect, adminOnly, upload.single("image"), updateEvent);
-router.delete("/:id", adminOnly, deleteEvent);
-
-// User routes
+// Public routes - no login required
 router.get("/", getAllEvents);
 router.get("/search", searchEvents);
+
+// Admin routes - login + admin role required
+router.post("/", protect, adminOnly, upload.single("image"), createEvent);
+router.put("/:id", protect, adminOnly, upload.single("image"), updateEvent);
+router.delete("/:id", protect, adminOnly, deleteEvent);
 
 export default router;
