@@ -83,7 +83,7 @@ describe("Axios API Tests", () => {
   describe("Axios Configuration", () => {
     it("should create axios instance with correct configuration", () => {
       expect(getAxiosConfig()).toEqual({
-        baseURL: "http://localhost:5000/api",
+        baseURL: "https://book-my-events-1w8z.vercel.app/api",
         headers: {
           "Content-Type": "application/json",
         },

@@ -1,5 +1,6 @@
 
 import { NavLink } from "react-router-dom";
+import Logo from "../components/Logo";
 import {
   LayoutDashboard,
   CalendarDays,
@@ -46,17 +47,15 @@ const AdminSidebar = ({ isOpen, setIsOpen }) => {
       >
         {/* Logo */}
         <div className="flex h-20 items-center justify-between border-b border-white/10 px-6">
-          <h1 className="text-2xl font-bold text-white">
-            BookMy<span className="text-[#0E9AA7]">Events</span>
-          </h1>
+            <Logo light />
 
-          <button
-            onClick={() => setIsOpen(false)}
-            className="text-gray-400 transition hover:text-white lg:hidden"
-          >
-            <X size={22} />
-          </button>
-        </div>
+  <button
+    onClick={() => setIsOpen(false)}
+    className="text-gray-400 transition hover:text-white lg:hidden"
+  >
+    <X size={22} />
+  </button>
+</div>
 
         {/* Navigation */}
         <nav className="flex-1 space-y-2 overflow-y-auto p-4">
